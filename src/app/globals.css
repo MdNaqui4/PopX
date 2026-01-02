@@ -1,26 +1,304 @@
-@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&display=swap");
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: #f2f2f2;
+  font-family: "Rubik", sans-serif;
+}
+
+/* ---------------- MOBILE FRAME ---------------- */
+
+.mobile-wrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mobile {
+  width: 375px;
+  height: 812px;
+  background: #ffffff;
+  position: relative;
+  border: 1px solid #e5e5e5;
+}
+
+/* ================= LANDING ================= */
+
+.landing-title {
+  position: absolute;
+  top: 549px;
+  left: 20px;
+  font: 500 28px/36px Rubik;
+  color: #1d2226;
+}
+
+.landing-subtitle {
+  position: absolute;
+  top: 592px;
+  left: 20px;
+  width: 232px;
+  font: 400 18px/26px Rubik;
+  color: #1d2226;
+  opacity: 0.6;
+}
+
+.landing-primary-btn,
+.landing-secondary-btn {
+  position: absolute;
+  left: 20px;
+  width: 335px;
+  height: 46px;
+  border-radius: 6px;
+  border: none;
+  font: 500 16px/17px Rubik;
+}
+
+.landing-primary-btn {
+  top: 669px;
+  background: #6c25ff;
+  color: #ffffff;
+}
+
+.landing-secondary-btn {
+  top: 725px;
+  background: #6c25ff4b;
+  color: #1d2226;
+}
+
+/* ================= LOGIN ================= */
+
+.login-heading {
+  position: absolute;
+  top: 40px;
+  left: 20px;
+  font: 500 28px/36px Rubik;
+  color: #1d2226;
+}
+
+.login-desc {
+  position: absolute;
+  top: 120px;
+  left: 20px;
+  width: 280px;
+  font: 400 18px/26px Rubik;
+  color: #1d2226;
+  opacity: 0.6;
+}
+
+.login-label {
+  position: absolute;
+  font: 400 13px/17px Rubik;
+  color: #6c25ff;
+  background: #ffffff;
+  padding: 0 4px;
+}
+
+/* Label positions */
+.login-email-label { top: 200px; left: 30px; }
+.login-password-label { top: 280px; left: 30px; }
+
+/* Inputs */
+.login-input {
+  position: absolute;
+  left: 20px;
+  width: 335px;
+  height: 40px;
+  border: 1px solid #cbcbcb;
+  border-radius: 6px;
+  padding: 0 12px;
+}
+
+/* Input positions (IMPORTANT: +14px gap) */
+.login-email-input { top: 214px; }
+.login-password-input { top: 294px; }
+
+/* Button */
+.login-btn {
+  position: absolute;
+  top: 360px;
+  left: 20px;
+  width: 335px;
+  height: 46px;
+  border-radius: 6px;
+  border: none;
+}
+
+.login-btn-disabled {
+  background: #cbcbcb;
+  color: #ffffff;
+}
+
+.login-btn-active {
+  background: #6c25ff;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+/* ================= SIGNUP ================= */
+
+.signup-heading {
+  position: absolute;
+  top: 40px;
+  left: 20px;
+  font: 500 28px/36px Rubik;
+  color: #1d2226;
+}
+
+.signup-label {
+  position: absolute;
+  font: 400 13px/17px Rubik;
+  color: #6c25ff;
+  background: #ffffff;
+  padding: 0 4px;
+}
+
+.signup-input {
+  position: absolute;
+  left: 20px;
+  width: 335px;
+  height: 40px;
+  border: 1px solid #cbcbcb;
+  border-radius: 6px;
+  padding: 0 12px;
+}
+
+/* Label → Input spacing fixed */
+.signup-fullname-label { top: 120px; left: 30px; }
+.signup-fullname-input { top: 134px; }
+
+.signup-phone-label { top: 190px; left: 30px; }
+.signup-phone-input { top: 204px; }
+
+.signup-email-label { top: 260px; left: 30px; }
+.signup-email-input { top: 274px; }
+
+.signup-password-label { top: 330px; left: 30px; }
+.signup-password-input { top: 344px; }
+
+.signup-company-label { top: 400px; left: 30px; }
+.signup-company-input { top: 414px; }
+
+/* Agency */
+.signup-agency-text {
+  position: absolute;
+  top: 484px;
+  left: 20px;
+  font: 400 13px/17px Rubik;
+}
+
+.signup-radio-group {
+  position: absolute;
+  top: 514px;
+  left: 20px;
+  display: flex;
+  gap: 30px;
+}
+
+.signup-radio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 400 14px/17px Rubik;
+}
+
+/* Button */
+.signup-btn {
+  position: absolute;
+  top: 736px;
+  left: 20px;
+  width: 335px;
+  height: 46px;
+  background: #6c25ff;
+  border-radius: 6px;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+/* ================= PROFILE ================= */
+
+/* ================= PROFILE SCREEN ================= */
+
+.profile-title {
+  position: absolute;
+  top: 27px;
+  left: 20px;
+  font: 400 18px/21px Rubik;
+  color: #1d2226;
+}
+
+/* Profile Card */
+.profile-card {
+  position: absolute;
+  top: 72px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Avatar */
+.profile-avatar-wrapper {
+  position: relative;
+  width: 76px;
+  height: 76px;
+}
+
+.profile-avatar {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-camera {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 24px;
+  height: 24px;
+}
+
+/* Info */
+.profile-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-name {
+  font: 500 15px/19px Rubik;
+  color: #1d2226;
+  margin: 0;
+}
+
+.profile-email {
+  font: 400 14px/17px Rubik;
+  color: #1d2226;
+  opacity: 0.6;
+  margin-top: 4px;
+}
+
+/* Divider */
+.profile-divider {
+  position: absolute;
+  top: 174px;
+  left: 0;
+  width: 375px;
+  height: 1px;
+  background: #e5e5e5;
+}
+
+/* Bio */
+.profile-bio {
+  position: absolute;
+  top: 194px;
+  left: 20px;
+  width: 335px;
+  font: 400 14px/22px Rubik;
+  color: #1d2226;
 }
